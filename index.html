@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--Bootstrap CDN Link-->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"; 
+rel="stylesheet">
+
+<title> BASIC CALCULATOR </title>
+
+<style> 
+
+   body{
+font-family: Arial;
+background:#db28b5;
+text-align:center;
+}
+
+    .container{
+width:320px;
+margin:80px auto;
+background:#6aca3e;
+padding:25px;
+border-radius:20px;
+color:white;
+}
+
+   .title{
+background:#f4a261;
+padding:10px;
+border-radius:10px;
+font-size:22px;
+font-weight:bold;
+}
+
+.instructions{
+color:#4caf50;
+margin:10px 0;
+cursor:pointer;
+}
+
+  label{
+display:block;
+margin-top:15px;
+color:#f4a261;
+font-weight:bold;
+}
+
+   input{
+width:90%;
+padding:10px;
+margin-top:5px;
+border-radius:8px;
+border:none;
+}
+
+   button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:15px;
+background:#f4a261;
+font-weight:bold;
+cursor:pointer;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">Basic Calculator<br>Version 2.0</div>
+
+<div class="instructions" onclick="showInstructions()">▶ Instructions</div>
+
+<label>Enter 1st Number:</label>
+<input type="number" id="num1" placeholder="Input any number 0 to 100">
+
+<label>Enter 2nd Number:</label>
+<input type="number" id="num2" placeholder="Input any decimal number">
+
+<br>
+
+<button onclick="calculate()">Display</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+   function showInstructions(){
+alert("Enter two numbers. The calculator will display basic operations like addition, subtraction, multiplication and division.");
+}
+
+   function calculate(){
+
+ let n1 = parseFloat(document.getElementById("num1").value);
+ let n2 = parseFloat(document.getElementById("num2").value);
+
+if((n1) || (n2)){
+document.getElementById("result").innerHTML="Please enter valid numbers.";
+return;
+}
+
+ let add = n1 + n2;
+ let sub = n1 - n2;
+ let mul = n1 * n2;
+    let div = n2 !== 0 ? (n1 / n2) : "Cannot divide by 0";
+
+    document.getElementById("result").innerHTML=
+    "Addition: " + add + "<br>" +
+     "Subtraction: " + sub + "<br>" +
+    "Multiplication: " + mul + "<br>" +
+    "Division: " + div;
+
+}
+
+   </script>
+
+   </body>
+   </html>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>;
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
